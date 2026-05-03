@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import html2pdf from 'html2pdf.js';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ClipboardList, Sparkles, X, Trash2, AlertTriangle,
@@ -18,7 +17,8 @@ const FloatingControls = ({
   onLoadAnswers,
   onGetAiHelp,
   isClueLoading,
-  isReflectionLoading
+  isReflectionLoading,
+  onExportPdf
 }) => {
   const [showNav, setShowNav] = useState(false);
   const [showAI, setShowAI] = useState(false);
@@ -26,34 +26,6 @@ const FloatingControls = ({
   const [showConfirm, setShowConfirm] = useState(false);
 
   const fileInputRef = useRef(null);
-
-  const exportToPdf = () => {
-    const element = document.createElement('div');
-    element.style.padding = '40px';
-    element.style.fontFamily = 'serif';
-
-    const content = questions.map((q, idx) => `
-      <div style="margin-bottom: 30px; border-bottom: 1px solid #EEE; padding-bottom: 20px;">
-        <h3 style="color: #4A4E69;">${idx + 1}. ${q}</h3>
-        <p><strong>Jawaban:</strong><br/>${answers[idx] || "(Belum dijawab)"}</p>
-        <p style="font-style: italic; color: #666;">
-          <strong>Refleksi AI:</strong><br/>${allAiContexts[idx]?.reflection || "-"}
-        </p>
-      </div>
-    `).join('');
-
-    element.innerHTML = `<h1 style="text-align: center; color: #2D2D2A;">QLC Buddy Reflection Report</h1>${content}`;
-
-    const opt = {
-      margin: 10,
-      filename: `QLC-Reflection-${new Date().toISOString().split('T')[0]}.pdf`,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    };
-
-    html2pdf().set(opt).from(element).save();
-  };
 
   const handleFileUpload = (e) => {
     const file = e.target.files[0];
@@ -89,17 +61,17 @@ const FloatingControls = ({
 
         // 1. Kirim data ke parent
         onLoadAnswers(importedAnswers, importedAiContexts);
-        
+
         // 2. Tutup menu popup agar user tahu proses selesai
         setShowSave(false);
-        
+
         // 3. Reset input file agar bisa pilih file yang sama lagi nantinya
-        e.target.value = ""; 
-        
+        e.target.value = "";
+
         alert("Progres berhasil dimuat!");
-      } catch (err) { 
+      } catch (err) {
         console.error(err);
-        alert("Gagal membaca file: Format JSON tidak sesuai."); 
+        alert("Gagal membaca file: Format JSON tidak sesuai.");
       }
     };
     reader.readAsText(file); // Pastikan baris ini ada!
@@ -211,7 +183,8 @@ const FloatingControls = ({
               {[
                 { icon: <FileText size={16} />, label: 'Simpan Markdown', act: () => exportData('md') },
                 { icon: <FileJson size={16} />, label: 'Simpan JSON', act: () => exportData('json') },
-                { icon: <FileDown size={16} />, label: 'Ekspor PDF', act: exportToPdf },
+                // SESUAIKAN DI SINI: Ganti exportToPdf menjadi onExportPdf
+                { icon: <FileDown size={16} />, label: 'Ekspor PDF', act: onExportPdf },
               ].map((btn, i) => (
                 <button
                   key={i}

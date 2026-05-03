@@ -16,12 +16,12 @@ const CreditPage = ({ onBack }) => {
         
         <h1 className="text-4xl font-serif text-[#2D2D2A] mb-6">Atribusi & Apresiasi</h1>
         
-        <p className="text-lg text-[#5E5E5A] leading-relaxed mb-12">
+        <div className="text-lg text-[#5E5E5A] leading-relaxed mb-12">
           Aplikasi refleksi ini disusun berdasarkan pertanyaan-pertanyaan transformatif dari buku:
-          <br />
-          <strong className="text-[#2D2D2A] block mt-2 text-2xl">"250 Questions That Will Change Your Life"</strong>
-          <p className="text-[#E9C46A] font-medium mb-12">— Ade Aprilia</p>
-        </p>
+          <span className="text-[#2D2D2A] block mt-2 text-2xl font-serif font-bold">
+            "250 Questions That Will Change Your Life"
+          </span>
+        </div>
 
         <div className="bg-white border border-[#E9E5D9] p-8 rounded-[32px] shadow-sm mb-12">
           <p className="text-[#5E5E5A] mb-6 italic">

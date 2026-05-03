@@ -2,6 +2,8 @@
 
 **QLC Buddy** (Quarter-Life Crisis Buddy) adalah aplikasi refleksi diri minimalis yang dirancang untuk membantu individu di usia 20-an menavigasi fase *quarter-life crisis*. Aplikasi ini menyediakan 250 pertanyaan transformatif untuk mendorong kejujuran radikal dan pertumbuhan personal.
 
+![quick-demo](./assets/quick-demo.gif)
+
 ---
 
 ## 🚀 Tech Stack
@@ -54,11 +56,60 @@ Pastikan Anda sudah menginstal **Node.js** dan **npm** di sistem Anda (Ubuntu/Wi
 
 **Catatan**:
 
-Pastikan bahwa anda telah memiliki `.env` di root dengan isi file (contoh):
+* Pastikan bahwa anda telah memiliki `.env` di root dengan isi file (contoh):
 
 ```conf
 VITE_API_GEMINI_KEY=...
 VITE_GEMINI_MODEL=gemini-2.5-flash
+```
+
+* struktur file
+
+```log
+bostang@lenovo-thinkpad-x1:~/Documents/Personal/Personal/quarter_life_crisis_buddy/qlc-buddy$ tree -L 1 -a
+.
+├── docs
+├── .env
+├── eslint.config.js
+├── .git
+├── .gitignore
+├── index.html
+├── LICENSE
+├── node_modules
+├── package.json
+├── package-lock.json
+├── public
+├── README.md
+├── src
+└── vite.config.js
+
+6 directories, 9 files
+bostang@lenovo-thinkpad-x1:~/Documents/Personal/Personal/quarter_life_crisis_buddy/qlc-buddy$ tree src
+src
+├── App.css
+├── App.jsx
+├── assets
+│   ├── hero.png
+│   ├── react.svg
+│   └── vite.svg
+├── components
+│   ├── AIAssistant.jsx
+│   ├── FloatingControls.jsx
+│   ├── Navbar.jsx
+│   └── NavigationMenu.jsx
+├── data
+│   └── questions.json
+├── index.css
+├── main.jsx
+├── pages
+│   ├── CreditPage.jsx
+│   ├── IntroductionPage.jsx
+│   ├── LandingPage.jsx
+│   └── ReflectionPage.jsx
+└── services
+    └── aiService.js
+
+6 directories, 17 files
 ```
 
 ### Struktur Navigasi
