@@ -1,0 +1,317 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #FFFDF5; 
+  --text-h: #2D2D2A;
+  --text: #5E5E5A;
+  --accent: #E9C46A; 
+  --border: #E9E5D9;
+  --white: #ffffff;
+  
+  --sans: 'Inter', system-ui, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+/* Reset Global untuk Button agar tidak terlihat lawas */
+button {
+  all: unset; /* Menghapus semua gaya bawaan browser */
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Navbar Styling - Memberikan kesan "Top Bar" yang nyata */
+nav.fixed {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  background-color: rgba(255, 253, 245, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Container Utama */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Memastikan konten mulai dari atas, bukan tengah */
+  justify-content: flex-start; 
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  padding: 30px 40px 40px; 
+}
+
+/* Hilangkan margin tambahan pada span pertama agar tidak turun */
+main > span:first-child {
+  margin-top: 0;
+}
+
+/* Textarea Modern */
+textarea {
+  width: 100%;
+  max-width: 900px; /* Diperlebar dari 650px */
+  min-height: 280px; /* Sedikit dikurangi agar tombol naik ke atas */
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background-color: var(--white);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--text-h);
+  resize: none;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+  margin: 20px 0;
+}
+
+/* Tombol Navigasi Next/Prev yang Minimalis */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between; /* Memisahkan kiri dan kanan */
+  width: 100%;
+  max-width: 900px;
+  margin-top: 10px;
+}
+
+.btn-nav {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--text);
+}
+
+.btn-nav:hover:not(:disabled) {
+  background-color: var(--text-h);
+  color: var(--white);
+  border-color: var(--text-h);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-nav:disabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+}
+
+/* Khusus tombol Next agar lebih menonjol */
+.btn-next {
+  background-color: var(--white);
+  border: 1.5px solid var(--text-h);
+  color: var(--text-h);
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: 3rem;
+  /* Perkecil margin bawah agar textarea ikut naik */
+  margin: 10px 0 30px 0; 
+  color: var(--text-h);
+  line-height: 1.1;
+  max-width: 900px;
+  text-align: center;
+}
+
+/* Custom Scrollbar untuk Grid Pertanyaan */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #FDFCFB;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E9E5D9;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #D6D3D1;
+}
+
+/* Pastikan elemen fixed tidak terpengaruh padding root */
+.fixed {
+  box-sizing: border-box;
+}
+
+/* Container Utama Kontrol */
+.floating-container {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+/* Window Pop-up (Progress & AI) */
+.floating-window {
+  position: absolute;
+  right: 64px; /* Memberi jarak dari tombol bulat */
+  top: 0;
+  background: white;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  padding: 24px;
+  width: 380px; /* Lebar tetap agar tidak gepeng */
+}
+
+.ai-window {
+  background: #1A1A1A;
+  color: white;
+  width: 320px;
+}
+
+/* Grid Matrix 10 Kolom */
+.questions-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Styling Khusus untuk Card di Landing Page */
+.landing-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 40px;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transition: all 0.4s ease;
+}
+
+.landing-card.bg-dark {
+  background: var(--text-h);
+  border-color: var(--text-h);
+}
+
+.landing-card h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  margin: 16px 0 8px 0;
+}
+
+.landing-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #E9C46A15;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon.dark {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.card-link {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  border-color: var(--accent);
+}
+
+/* Styling Bingkai Diagram agar lebih rapi */
+.scheme-card {
+  background: white;
+  padding: 40px;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.scheme-card:hover {
+    transform: scale(1.01);
+}
+
+.scheme-img {
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  /* Filter sepia tipis agar menyatu dengan warna bg cream Anda */
+  filter: grayscale(1) contrast(1.1) opacity(0.8);
+  transition: all 0.5s ease;
+}
+
+.scheme-card:hover .scheme-img {
+    filter: grayscale(0) contrast(1) opacity(1);
+}
